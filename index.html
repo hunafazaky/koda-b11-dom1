@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  Temperature default: <span id="default-temp"></span>
+  <ul>
+    <li>Reamur: <span></span> </li>
+    <li>Fahrenheit: <span></span> </li>
+    <li>Kelvin: <span class="kelvin"></span> </li>
+  </ul>
+  <script type="text/javascript">
+    const defaultTemp = 30
+
+    document.getElementById("default-temp").textContent = defaultTemp + " Celcius"
+
+    document.getElementsByTagName("span")[1].textContent = (defaultTemp * 4 / 5) + " Reamur"
+
+    document.querySelectorAll("span")[2].textContent = ((defaultTemp * 9 / 5) + 32) + " Fahrenheit"
+
+    document.querySelector("span.kelvin").textContent = (defaultTemp + 273.15) + " Kelvin"
+
+  </script>
+</body>
+
+</html>
