@@ -43,6 +43,16 @@ p {
   }
 }
 
+.warning {
+  color: red;
+  padding: 0;
+  margin: 0;
+}
+
+.hide {
+  opacity: 0%;
+}
+
 div:has(div[id="result-history"]) {
   width: 100%;
 }
