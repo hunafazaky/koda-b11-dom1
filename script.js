@@ -8,6 +8,7 @@ form.addEventListener("submit", (event) => {
   const defaultTemp = parseInt(event.target.celcius.value);
   const resultTemp = temp.content.cloneNode(true);
   console.log(resultTemp);
+  resultTemp.getElementById("celcius").textContent = defaultTemp + " Celcius";
   resultTemp.getElementById("reamur").textContent =
     (defaultTemp * 4) / 5 + " Reamur";
   resultTemp.getElementById("fahrenheit").textContent =
