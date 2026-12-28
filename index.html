@@ -5,27 +5,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <script type="module" src="/script.js"></script>
 </head>
 
 <body>
-  Temperature default: <span id="default-temp"></span>
-  <ul>
-    <li>Reamur: <span></span> </li>
-    <li>Fahrenheit: <span></span> </li>
-    <li>Kelvin: <span class="kelvin"></span> </li>
-  </ul>
-  <script type="text/javascript">
-    const defaultTemp = 100
-
-    document.getElementById("default-temp").textContent = defaultTemp + " Celcius"
-
-    document.getElementsByTagName("span")[1].textContent = (defaultTemp * 4 / 5) + " Reamur"
-
-    document.querySelectorAll("span")[2].textContent = ((defaultTemp * 9 / 5) + 32) + " Fahrenheit"
-
-    document.querySelector("span.kelvin").textContent = (defaultTemp + 273.15) + " Kelvin"
-
-  </script>
+  <h1>Temperature Conversion</h1>
+  <form>
+    <div>
+      <label for="celcius">Input the temperature in Celcius</label>
+    </div>
+    <input type="number" name="celcius" id="celcius">
+    <button type="submit">Submit</button>
+  </form>
+  <h2>Result History</h2>
+  <div id="result-history">
+    <template>
+      <ul class="box">
+        <li>Reamur: <span id="reamur"></span> </li>
+        <li>Fahrenheit: <span id="fahrenheit"></span> </li>
+        <li>Kelvin: <span id="kelvin"></span> </li>
+      </ul>
+    </template>
+  </div>
 </body>
 
 </html>
