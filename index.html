@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <link rel="stylesheet" href="style.css">
   <script type="module" src="/script.js"></script>
 </head>
 
@@ -14,19 +15,26 @@
     <div>
       <label for="celcius">Input the temperature in Celcius</label>
     </div>
-    <input type="number" name="celcius" id="celcius">
-    <button type="submit">Submit</button>
+    <div>
+      <input type="number" name="celcius" id="celcius">
+      <button type="submit">Submit</button>
+    </div>
   </form>
-  <h2>Result History</h2>
-  <div id="result-history">
-    <template>
-      <ul class="box">
-        <li>Celcius: <span id="celcius"></span> </li>
-        <li>Reamur: <span id="reamur"></span> </li>
-        <li>Fahrenheit: <span id="fahrenheit"></span> </li>
-        <li>Kelvin: <span id="kelvin"></span> </li>
-      </ul>
-    </template>
+  <div>
+    <p class="subtitle">Result History
+      <span>Sort by Newest</span>
+    </p>
+    <div id="result-history">
+      <div id="placeholder">No History yet</div>
+      <template>
+        <ul class="box">
+          <li>Celcius: <span id="celcius"></span> </li>
+          <li>Reamur: <span id="reamur"></span> </li>
+          <li>Fahrenheit: <span id="fahrenheit"></span> </li>
+          <li>Kelvin: <span id="kelvin"></span> </li>
+        </ul>
+      </template>
+    </div>
   </div>
 </body>
 

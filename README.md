@@ -6,4 +6,5 @@ This is a code to converse the temperature given (in celcius) to other temperatu
 
 ## Preview
 
-![preview](/assets/preview.png)
+![preview1](/assets/preview1.png)
+![preview2](/assets/preview2.png)

@@ -16,7 +16,7 @@ form.addEventListener("submit", (event) => {
   resultTemp.getElementById("kelvin").textContent =
     defaultTemp + 273.15 + " Kelvin";
   event.target.celcius.value = "";
-  history.append(resultTemp);
+  const placeholder = document.getElementById("placeholder");
+  if (placeholder) placeholder.remove();
+  history.prepend(resultTemp);
 });
-
-const defaultTemp = 100;

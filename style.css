@@ -1,0 +1,71 @@
+html {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0 20%;
+  justify-content: center;
+}
+
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+form > div {
+  display: flex;
+}
+
+input {
+  flex: auto;
+}
+
+label,
+p {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.subtitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+
+  span {
+    font-size: 12px;
+    font-weight: 300;
+  }
+}
+
+div:has(div[id="result-history"]) {
+  width: 100%;
+}
+
+ul::before {
+  content: "Conversion Result: ";
+  font-weight: 500;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding: 8px;
+  border-bottom: 1px dashed black;
+}
+
+#result-history {
+  background-color: aliceblue;
+  border: 1px dashed black;
+}
+
+#placeholder {
+  padding: 8px;
+  opacity: 70%;
+}
