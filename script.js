@@ -1,8 +1,10 @@
+const form = $("form");
 const history = $("#result-history");
+const temp = $("template");
 const warning = $(".warning");
 let historyData = [];
 
-$("form").on("submit", function (event) {
+form.on("submit", function (event) {
   event.preventDefault();
   const data = new URLSearchParams($(this).serialize());
   const currentData = Object.fromEntries(data);
@@ -22,7 +24,7 @@ $("form").on("submit", function (event) {
   history.html("");
 
   historyData.forEach((element) => {
-    const resultTemp = $("template").contents().clone();
+    const resultTemp = temp.contents().clone();
 
     resultTemp.find("#celcius").text(element.celcius);
     resultTemp.find("#reamur").text(element.reamur + " Reamur");
