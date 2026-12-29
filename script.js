@@ -1,47 +1,36 @@
-const form = document.querySelector("form");
-const history = document.querySelector("#result-history");
-const temp = document.querySelector("template");
-const warning = document.querySelector(".warning");
+const history = $("#result-history");
+const warning = $(".warning");
 let historyData = [];
 
-function convertTemperature() {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    console.log(event.target.celcius.value);
-    const data = new FormData(event.target);
-    const currentData = Object.fromEntries(data);
+$("form").on("submit", function (event) {
+  event.preventDefault();
+  const data = new URLSearchParams($(this).serialize());
+  const currentData = Object.fromEntries(data);
 
-    currentData.celcius = Number(currentData.celcius);
-    if (isNaN(currentData.celcius)) {
-      warning.classList.remove("hide");
-      event.target.reset();
-      return;
-    }
-    currentData.reamur = (currentData.celcius * 4) / 5;
-    currentData.fahrenheit = (currentData.celcius * 9) / 5 + 32;
-    currentData.kelvin = currentData.celcius + 273.15;
-    historyData.push(currentData);
-    warning.classList.add("hide");
+  currentData.celcius = Number(currentData.celcius);
+  if (isNaN(currentData.celcius)) {
+    warning.removeClass("hide");
+    this.reset();
+    return;
+  }
 
-    history.innerHTML = "";
-    historyData.forEach((element) => {
-      const resultTemp = temp.content.cloneNode(true);
-      resultTemp.getElementById("celcius").textContent =
-        element.celcius + " Celcius";
-      resultTemp.getElementById("reamur").textContent =
-        element.reamur + " Reamur";
-      resultTemp.getElementById("fahrenheit").textContent =
-        element.fahrenheit + " Fahrenheit";
-      resultTemp.getElementById("kelvin").textContent =
-        element.kelvin + " Kelvin";
-      const placeholder = document.getElementById("placeholder");
-      if (placeholder) placeholder.remove();
+  currentData.reamur = (currentData.celcius * 4) / 5;
+  currentData.fahrenheit = (currentData.celcius * 9) / 5 + 32;
+  currentData.kelvin = currentData.celcius + 273.15;
+  historyData.push(currentData);
+  warning.addClass("hide");
+  history.html("");
 
-      history.prepend(resultTemp);
-    });
+  historyData.forEach((element) => {
+    const resultTemp = $("template").contents().clone();
 
-    event.target.reset();
+    resultTemp.find("#celcius").text(element.celcius);
+    resultTemp.find("#reamur").text(element.reamur + " Reamur");
+    resultTemp.find("#fahrenheit").text(element.fahrenheit + " Fahrenheit");
+    resultTemp.find("#kelvin").text(element.kelvin + " Kelvin");
+    const placeholder = $("placeholder");
+    if (placeholder) placeholder.remove();
+    history.prepend(resultTemp);
   });
-}
-
-convertTemperature();
+  this.reset();
+});
