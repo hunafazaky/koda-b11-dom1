@@ -26,10 +26,10 @@ form.on("submit", function (event) {
   historyData.forEach((element) => {
     const resultTemp = temp.contents().clone();
 
-    resultTemp.find("#celcius").text(element.celcius);
-    resultTemp.find("#reamur").text(element.reamur);
-    resultTemp.find("#fahrenheit").text(element.fahrenheit);
-    resultTemp.find("#kelvin").text(element.kelvin);
+    resultTemp.find("#celcius").text(`${element.celcius}\u{00B0}C`);
+    resultTemp.find("#reamur").text(`${element.reamur}\u{00B0}R`);
+    resultTemp.find("#fahrenheit").text(`${element.fahrenheit}\u{00B0}F`);
+    resultTemp.find("#kelvin").text(`${element.kelvin} K`);
     const placeholder = $("placeholder");
     if (placeholder) placeholder.remove();
     history.prepend(resultTemp);

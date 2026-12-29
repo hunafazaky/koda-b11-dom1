@@ -59,7 +59,7 @@ div:has(div[id="result-history"]) {
 
 ul::before {
   content: "Conversion Result: ";
-  font-weight: 500;
+  font-weight: bolder;
 }
 
 ul {
@@ -68,6 +68,17 @@ ul {
   padding: 0;
   padding: 8px;
   border-bottom: 1px dashed black;
+}
+
+li {
+  width: 50%;
+  display: flex;
+  justify-content: space-between;
+}
+
+li > span {
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
 }
 
 #result-history {
