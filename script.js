@@ -27,9 +27,9 @@ form.on("submit", function (event) {
     const resultTemp = temp.contents().clone();
 
     resultTemp.find("#celcius").text(element.celcius);
-    resultTemp.find("#reamur").text(element.reamur + " Reamur");
-    resultTemp.find("#fahrenheit").text(element.fahrenheit + " Fahrenheit");
-    resultTemp.find("#kelvin").text(element.kelvin + " Kelvin");
+    resultTemp.find("#reamur").text(element.reamur);
+    resultTemp.find("#fahrenheit").text(element.fahrenheit);
+    resultTemp.find("#kelvin").text(element.kelvin);
     const placeholder = $("placeholder");
     if (placeholder) placeholder.remove();
     history.prepend(resultTemp);
